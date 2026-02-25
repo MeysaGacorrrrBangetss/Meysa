@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keimist — Natural Soap Care</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        keimist: {
+                            soft: '#E8F3EC',
+                            sage: '#CFE3D6',
+                            mint: '#DFF5EA',
+                            gold: '#CFAF6E',
+                            dark: '#2E3A33',
+                            white: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E8F3EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CFE3D6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2E3A33;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-dark {
+            background: rgba(46, 58, 51, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Smooth Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover .img-zoom {
+            transform: scale(1.1);
+        }
+
+        /* Star Rating Animation */
+        .star-rating {
+            display: inline-flex;
+            flex-direction: row-reverse;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            cursor: pointer;
+            color: #ddd;
+            font-size: 1.5rem;
+            padding: 0 0.1rem;
+            transition: all 0.2s;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #CFAF6E;
+        }
+        
+        /* Review Card Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .review-enter {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-keimist-soft text-keimist-dark font-sans antialiased selection:bg-keimist-gold selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl lg:text-3xl font-serif font-bold text-keimist-dark tracking-wide flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-keimist-gold"></i>
+                Keimist
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide">
+                <a href="#home" class="hover:text-keimist-gold transition-colors">Home</a>
+                <a href="#products" class="hover:text-keimist-gold transition-colors">Shop</a>
+                <a href="#about" class="hover:text-keimist-gold transition-colors">Tentang</a>
+                <a href="#reviews" class="hover:text-keimist-gold transition-colors">Review</a>
+                <a href="#contact" class="hover:text-keimist-gold transition-colors">Kontak</a>
+                <button class="bg-keimist-dark text-white px-6 py-2 rounded-full hover:bg-keimist-gold transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Belanja
+                </button>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-keimist-dark">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="fixed inset-0 bg-keimist-soft z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 text-xl font-serif">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-3xl text-keimist-dark">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <a href="#home" class="mobile-link hover:text-keimist-gold">Home</a>
+            <a href="#products" class="mobile-link hover:text-keimist-gold">Shop</a>
+            <a href="#about" class="mobile-link hover:text-keimist-gold">Tentang</a>
+            <a href="#reviews" class="mobile-link hover:text-keimist-gold">Review</a>
+            <a href="#contact" class="mobile-link hover:text-keimist-gold">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-keimist-mint opacity-50 rounded-l-[100px] -z-10 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-keimist-sage rounded-full blur-3xl opacity-40 -z-10 -translate-x-1/2 translate-y-1/2"></div>
+        <div class="container mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 space-y-6 z-10">
+                <div class="inline-block px-4 py-1 bg-white/60 backdrop-blur-sm rounded-full border border-keimist-sage text-xs font-semibold tracking-widest text-keimist-dark mb-2 reveal">
+                    PREMIUM NATURAL SOAP
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-serif font-medium leading-tight text-keimist-dark reveal" style="transition-delay: 100ms;">
+                    Kelembutan <br>
+                    <span class="text-keimist-gold italic">Alami</span> untuk Kulitmu
+                </h1>
+                <p class="text-gray-600 text-lg leading-relaxed max-w-md reveal" style="transition-delay: 200ms;">
+                    Keimist menghadirkan sabun handmade premium berbahan dasar alami dari UMKM lokal Indonesia. Merawat kulit, merawat bumi.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 reveal" style="transition-delay: 300ms;">
+                    <a href="#products" class="px-8 py-4 bg-keimist-dark text-white rounded-full font-medium hover:bg-keimist-gold transition-all duration-300 shadow-lg hover:shadow-keimist-gold/30 text-center flex items-center justify-center gap-2 group">
+                        Belanja Sekarang 
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#about" class="px-8 py-4 bg-white text-keimist-dark border border-keimist-sage rounded-full font-medium hover:bg-keimist-soft transition-all duration-300 text-center">
+                        Pelajari Lebih
+                    </a>
+                </div>
+                <div class="pt-8 flex items-center gap-4 reveal" style="transition-delay: 400ms;">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&h=64" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=64&h=64" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=64&h=64" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                    </div>
+                    <div class="text-sm">
+                        <p class="font-bold text-keimist-dark">99+ Pelanggan Puas</p>
+                        <div class="flex text-keimist-gold text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 relative flex justify-center reveal">
+                <div class="relative w-full max-w-md aspect-[3/4]">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-keimist-sage to-keimist-mint rounded-[3rem] rotate-3 opacity-60"></div>
+                    <img src="nol.jpeg" alt="Keimist Natural Soap" class="relative z-10 w-full h-full object-cover rounded-[3rem] shadow-2xl animate-float">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl z-20 max-w-[200px] animate-bounce" style="animation-duration: 3s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-keimist-mint flex items-center justify-center text-keimist-dark">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Bahan</p>
+                                <p class="font-serif font-bold text-keimist-dark">100% Organik</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Keimist Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-4xl font-serif font-bold text-keimist-dark mb-4">Kenapa Harus Keimist?</h2>
+                <div class="h-1 w-20 bg-keimist-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600">Kami percaya bahwa perawatan kulit yang baik berasal dari alam. Setiap botol dibuat dengan cinta dan standar kualitas tinggi.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-keimist-soft p-8 rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500 border border-transparent hover:border-keimist-sage reveal">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-2xl text-keimist-gold mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-keimist-dark mb-3">100% Natural</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Dibuat dari minyak kelapa murni, essential oil, dan bahan alami pilihan tanpa bahan kimia keras (SLS & Paraben Free).</p>
+                </div>
+                <div class="group bg-keimist-soft p-8 rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500 border border-transparent hover:border-keimist-sage reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-2xl text-keimist-gold mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-keimist-dark mb-3">Aman untuk Semua Kulit</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Formulasi gentle dan hypoallergenic, cocok untuk kulit sensitif, bayi, dan mereka yang peduli dengan kesehatan kulit.</p>
+                </div>
+                <div class="group bg-keimist-soft p-8 rounded-[2rem] hover:bg-white hover:shadow-xl transition-all duration-500 border border-transparent hover:border-keimist-sage reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-2xl text-keimist-gold mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-keimist-dark mb-3">Wangi Tahan Lama</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Aroma terapeutik dari essential oil murni yang tidak hanya menyegarkan tubuh, tetapi juga menenangkan pikiran.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-gradient-to-b from-keimist-soft to-white">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-xl">
+                    <span class="text-keimist-gold font-bold tracking-widest text-sm uppercase">Koleksi Kami</span>
+                    <h2 class="text-4xl font-serif font-bold text-keimist-dark mt-2">Varian Produk Premium</h2>
+                </div>
+                <a href="#" class="hidden md:inline-block text-keimist-dark font-medium border-b border-keimist-gold pb-1 hover:text-keimist-gold transition-colors">Lihat Semua Produk</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="group cursor-pointer reveal" onclick="openModal('menthol')">
+                    <div class="relative bg-white rounded-[2rem] p-6 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute top-6 right-6 z-10">
+                            <span class="bg-keimist-mint text-keimist-dark text-xs font-bold px-3 py-1 rounded-full">Best Seller</span>
+                        </div>
+                        <div class="img-zoom-container h-64 w-full rounded-xl mb-6 bg-gray-100 relative overflow-hidden">
+                            <img src="menthol.jpeg" alt="Menthol Fresh" class="img-zoom w-full h-full object-cover">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-serif font-bold text-keimist-dark mb-2">Menthol Fresh</h3>
+                            <p class="text-gray-500 text-sm mb-4">Sensasi dingin menyegarkan</p>
+                            <div class="flex justify-center items-center gap-2 mb-4">
+                                <span class="text-keimist-gold font-bold text-lg">Rp 45.000</span>
+                            </div>
+                            <button class="w-full py-3 rounded-xl border border-keimist-dark text-keimist-dark font-medium group-hover:bg-keimist-dark group-hover:text-white transition-colors">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer reveal" style="transition-delay: 100ms;" onclick="openModal('charcoal')">
+                    <div class="relative bg-white rounded-[2rem] p-6 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                        <div class="img-zoom-container h-64 w-full rounded-xl mb-6 bg-gray-100 relative overflow-hidden">
+                            <img src="Charcoal.jpeg" alt="Charcoal Clean" class="img-zoom w-full h-full object-cover">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-serif font-bold text-keimist-dark mb-2">Charcoal Clean</h3>
+                            <p class="text-gray-500 text-sm mb-4">Deep cleansing & detox</p>
+                            <div class="flex justify-center items-center gap-2 mb-4">
+                                <span class="text-keimist-gold font-bold text-lg">Rp 50.000</span>
+                            </div>
+                            <button class="w-full py-3 rounded-xl border border-keimist-dark text-keimist-dark font-medium group-hover:bg-keimist-dark group-hover:text-white transition-colors">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer reveal" style="transition-delay: 200ms;" onclick="openModal('greentea')">
+                    <div class="relative bg-white rounded-[2rem] p-6 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute top-6 right-6 z-10">
+                            <span class="bg-keimist-gold text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+                        </div>
+                        <div class="img-zoom-container h-64 w-full rounded-xl mb-6 bg-gray-100 relative overflow-hidden">
+                            <img src="greentea.jpeg" alt="Green Tea Fresh" class="img-zoom w-full h-full object-cover">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-serif font-bold text-keimist-dark mb-2">Green Tea Fresh</h3>
+                            <p class="text-gray-500 text-sm mb-4">Antioksidan & Vitamin E</p>
+                            <div class="flex justify-center items-center gap-2 mb-4">
+                                <span class="text-keimist-gold font-bold text-lg">Rp 48.000</span>
+                            </div>
+                            <button class="w-full py-3 rounded-xl border border-keimist-dark text-keimist-dark font-medium group-hover:bg-keimist-dark group-hover:text-white transition-colors">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW SECTION - REACT COMPONENT -->
+    <section id="reviews" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-keimist-soft to-transparent"></div>
+        <div class="container mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-keimist-gold font-bold tracking-widest text-sm uppercase">Testimoni</span>
+                <h2 class="text-4xl font-serif font-bold text-keimist-dark mt-2 mb-4">Ulasan Pelanggan</h2>
+                <div class="h-1 w-20 bg-keimist-gold mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- React Root -->
+            <div id="review-root"></div>
+        </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section class="py-24 bg-keimist-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#CFAF6E 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="container mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-serif font-bold mb-4">Cara Order</h2>
+                <p class="text-gray-400">Proses pemesanan yang mudah dan cepat</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-keimist-gold/30 transform -translate-x-1/2 hidden md:block"></div>
+                    <div class="flex flex-col md:flex-row items-center mb-12 reveal">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                            <h3 class="text-2xl font-serif font-bold text-keimist-gold mb-2">1. Pilih Produk</h3>
+                            <p class="text-gray-300 text-sm">Jelajahi koleksi kami dan pilih varian sabun yang sesuai dengan kebutuhan kulit Anda.</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-keimist-gold flex items-center justify-center text-keimist-dark text-2xl font-bold z-10 order-1 md:order-2 shadow-[0_0_20px_rgba(207,175,110,0.5)]">
+                            1
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center mb-12 reveal">
+                        <div class="md:w-1/2 md:pr-12 order-3 md:order-1 hidden md:block"></div>
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-keimist-dark text-2xl font-bold z-10 order-1 md:order-2 shadow-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-3 mt-4 md:mt-0">
+                            <h3 class="text-2xl font-serif font-bold text-white mb-2">2. Hubungi Kami</h3>
+                            <p class="text-gray-300 text-sm">Klik tombol WhatsApp di website ini untuk langsung terhubung dengan admin kami.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center reveal">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                            <h3 class="text-2xl font-serif font-bold text-keimist-gold mb-2">3. Pembayaran</h3>
+                            <p class="text-gray-300 text-sm">Lakukan pembayaran via transfer bank atau e-wallet. Pesanan akan segera kami proses dan kirim.</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-keimist-gold flex items-center justify-center text-keimist-dark text-2xl font-bold z-10 order-1 md:order-2 shadow-[0_0_20px_rgba(207,175,110,0.5)]">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-keimist-soft">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row reveal">
+                <div class="lg:w-5/12 bg-keimist-dark p-12 text-white relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-keimist-gold rounded-full opacity-20 blur-2xl"></div>
+                    <div class="absolute bottom-10 left-10 w-20 h-20 bg-white rounded-full opacity-10 blur-xl"></div>
+                    <h3 class="text-3xl font-serif font-bold mb-6">Hubungi Kami</h3>
+                    <p class="text-gray-300 mb-10 text-sm leading-relaxed">Punya pertanyaan atau ingin memesan dalam jumlah besar? Tim kami siap membantu Anda.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-keimist-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Alamat</h4>
+                                <p class="text-gray-400 text-xs mt-1">Jl. Mawar No. 12, Desa Sejahtera, Jawa Barat, Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-brands fa-whatsapp text-keimist-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">WhatsApp</h4>
+                                <p class="text-gray-400 text-xs mt-1">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-brands fa-instagram text-keimist-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Instagram</h4>
+                                <p class="text-gray-400 text-xs mt-1">@keimist.soap</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-keimist-gold hover:text-keimist-dark transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-keimist-gold hover:text-keimist-dark transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-keimist-gold hover:text-keimist-dark transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-7/12 p-12">
+                    <form onsubmit="event.preventDefault(); alert('Terima kasih! Pesan Anda telah terkirim.');" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Nama</label>
+                                <input type="text" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-keimist-gold focus:ring-1 focus:ring-keimist-gold transition-colors" placeholder="Nama Anda">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Email</label>
+                                <input type="email" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-keimist-gold focus:ring-1 focus:ring-keimist-gold transition-colors" placeholder="email@example.com">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Subjek</label>
+                            <input type="text" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-keimist-gold focus:ring-1 focus:ring-keimist-gold transition-colors" placeholder="Pertanyaan Produk">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Pesan</label>
+                            <textarea rows="4" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-keimist-gold focus:ring-1 focus:ring-keimist-gold transition-colors" placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-keimist-dark text-white font-bold py-4 rounded-xl hover:bg-keimist-gold transition-colors shadow-lg">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="text-2xl font-serif font-bold text-keimist-dark tracking-wide flex items-center gap-2 mb-4 md:mb-0">
+                    <i class="fa-solid fa-leaf text-keimist-gold"></i>
+                    Keimist
+                </div>
+                <div class="flex gap-8 text-sm text-gray-500">
+                    <a href="#" class="hover:text-keimist-gold transition-colors">Home</a>
+                    <a href="#" class="hover:text-keimist-gold transition-colors">Shop</a>
+                    <a href="#" class="hover:text-keimist-gold transition-colors">Tentang</a>
+                    <a href="#" class="hover:text-keimist-gold transition-colors">Kontak</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+                <p>&copy; 2023 Keimist Natural Soap Care. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Made with <i class="fa-solid fa-heart text-red-400 mx-1"></i> in Indonesia</p>
+                <p>Designed & Developed by Meysa Putri | Class XIID</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-keimist-dark/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop" onclick="closeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div id="modal-panel" class="bg-white w-full max-w-4xl rounded-[2rem] shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto flex flex-col md:flex-row max-h-[90vh]">
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                    <i class="fa-solid fa-times text-keimist-dark"></i>
+                </button>
+                <div class="md:w-1/2 h-64 md:h-auto relative bg-gray-100">
+                    <img id="modal-img" src="" alt="Product" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-1/2 p-8 md:p-12 overflow-y-auto">
+                    <div class="mb-2">
+                        <span id="modal-tag" class="text-xs font-bold tracking-widest text-keimist-gold uppercase"></span>
+                    </div>
+                    <h2 id="modal-title" class="text-3xl md:text-4xl font-serif font-bold text-keimist-dark mb-4"></h2>
+                    <p id="modal-price" class="text-2xl font-bold text-keimist-dark mb-6"></p>
+                    <div class="space-y-4 mb-8">
+                        <p id="modal-desc" class="text-gray-600 leading-relaxed text-sm"></p>
+                        <div class="bg-keimist-soft p-4 rounded-xl">
+                            <h4 class="font-bold text-keimist-dark mb-2 text-sm">Key Ingredients:</h4>
+                            <ul id="modal-ingredients" class="text-sm text-gray-600 space-y-1 list-disc list-inside"></ul>
+                        </div>
+                        <div class="flex gap-4 text-sm text-gray-500">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-weight-hanging text-keimist-gold"></i> 100gr
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-clock text-keimist-gold"></i> 3-4 Minggu
+                            </div>
+                        </div>
+                    </div>
+                    <a id="modal-cta" href="#" class="block w-full bg-keimist-dark text-white text-center py-4 rounded-xl font-bold hover:bg-keimist-gold transition-colors shadow-lg">
+                        Pesan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- React Review Component -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const StarRating = ({ rating, setRating, readOnly = false }) => {
+            const [hover, setHover] = useState(0);
+            
+            return (
+                <div className="flex gap-1">
+                    {[...Array(5)].map((_, index) => {
+                        const starValue = index + 1;
+                        return (
+                            <button
+                                key={index}
+                                type="button"
+                                disabled={readOnly}
+                                className={`text-2xl transition-all duration-200 ${readOnly ? 'cursor-default' : 'cursor-pointer hover:scale-110'} ${
+                                    starValue <= (hover || rating) ? 'text-keimist-gold' : 'text-gray-300'
+                                }`}
+                                onClick={() => !readOnly && setRating(starValue)}
+                                onMouseEnter={() => !readOnly && setHover(starValue)}
+                                onMouseLeave={() => !readOnly && setHover(0)}
+                            >
+                                <i className={starValue <= (hover || rating) ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
+                            </button>
+                        );
+                    })}
+                </div>
+            );
+        };
+
+        const ReviewCard = ({ review, index }) => {
+            const [isVisible, setIsVisible] = useState(false);
+            
+            useEffect(() => {
+                const timer = setTimeout(() => setIsVisible(true), index * 100);
+                return () => clearTimeout(timer);
+            }, [index]);
+
+            return (
+                <div className={`bg-white p-6 rounded-2xl shadow-lg border border-keimist-sage/30 transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                    <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-keimist-sage to-keimist-mint flex items-center justify-center text-keimist-dark font-bold text-lg">
+                                {review.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-keimist-dark">{review.name}</h4>
+                                <p className="text-xs text-gray-500">{review.date}</p>
+                            </div>
+                        </div>
+                        <div className="flex text-keimist-gold text-sm">
+                            {[...Array(5)].map((_, i) => (
+                                <i key={i} className={i < review.rating ? "fa-solid fa-star" : "fa-regular fa-star text-gray-300"}></i>
+                            ))}
+                        </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed mb-3">"{review.comment}"</p>
+                    <div className="flex items-center gap-2 text-xs text-gray-400">
+                        <i className="fa-solid fa-check-circle text-keimist-gold"></i>
+                        <span>Pembeli terverifikasi</span>
+                    </div>
+                </div>
+            );
+        };
+
+        const ReviewSystem = () => {
+            const [reviews, setReviews] = useState([
+                {
+                    id: 1,
+                    name: "Sarah Amanda",
+                    rating: 5,
+                    comment: "Wanginya enak banget dan kulit jadi lebih lembut! Sudah repurchase 3x.",
+                    date: "2 hari yang lalu"
+                },
+                {
+                    id: 2,
+                    name: "Budi Santoso",
+                    rating: 4,
+                    comment: "Bagus untuk kulit sensitif, tidak iritasi. Recommended!",
+                    date: "1 minggu yang lalu"
+                },
+                {
+                    id: 3,
+                    name: "Dewi Kusuma",
+                    rating: 5,
+                    comment: "Packagingnya aesthetic, cocok buat kado. Sabunnya juga tahan lama.",
+                    date: "2 minggu yang lalu"
+                }
+            ]);
+
+            const [formData, setFormData] = useState({
+                name: '',
+                rating: 0,
+                comment: ''
+            });
+            const [isSubmitting, setIsSubmitting] = useState(false);
+            const [showSuccess, setShowSuccess] = useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (formData.rating === 0) {
+                    alert("Silakan pilih rating bintang!");
+                    return;
+                }
+                
+                setIsSubmitting(true);
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    const newReview = {
+                        id: Date.now(),
+                        name: formData.name || "Anonymous",
+                        rating: formData.rating,
+                        comment: formData.comment,
+                        date: "Baru saja"
+                    };
+                    
+                    setReviews([newReview, ...reviews]);
+                    setFormData({ name: '', rating: 0, comment: '' });
+                    setIsSubmitting(false);
+                    setShowSuccess(true);
+                    
+                    setTimeout(() => setShowSuccess(false), 3000);
+                }, 600);
+            };
+
+            const averageRating = reviews.reduce((acc, rev) => acc + rev.rating, 0) / reviews.length;
+
+            return (
+                <div className="max-w-6xl mx-auto">
+                    {/* Stats Overview */}
+                    <div className="grid md:grid-cols-3 gap-6 mb-12">
+                        <div className="bg-gradient-to-br from-keimist-dark to-keimist-dark/90 text-white p-6 rounded-2xl text-center">
+                            <div className="text-4xl font-bold text-keimist-gold mb-1">{averageRating.toFixed(1)}</div>
+                            <div className="flex justify-center gap-1 text-keimist-gold text-sm mb-2">
+                                {[...Array(5)].map((_, i) => (
+                                    <i key={i} className={i < Math.round(averageRating) ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
+                                ))}
+                            </div>
+                            <p className="text-xs text-gray-300">Dari {reviews.length} ulasan</p>
+                        </div>
+                        <div className="bg-white p-6 rounded-2xl shadow-md border border-keimist-sage/30 text-center flex flex-col justify-center">
+                            <div className="text-3xl font-bold text-keimist-dark mb-1">{reviews.length}</div>
+                            <p className="text-sm text-gray-600">Total Ulasan</p>
+                        </div>
+                        <div className="bg-white p-6 rounded-2xl shadow-md border border-keimist-sage/30 text-center flex flex-col justify-center">
+                            <div className="text-3xl font-bold text-keimist-gold mb-1">100%</div>
+                            <p className="text-sm text-gray-600">Pelanggan Puas</p>
+                        </div>
+                    </div>
+
+                    <div className="grid lg:grid-cols-2 gap-12">
+                        {/* Form Section */}
+                        <div className="bg-white p-8 rounded-[2rem] shadow-xl border border-keimist-sage/20">
+                            <h3 className="text-2xl font-serif font-bold text-keimist-dark mb-6 flex items-center gap-2">
+                                <i className="fa-solid fa-pen-to-square text-keimist-gold"></i>
+                                Tulis Ulasan
+                            </h3>
+                            
+                            {showSuccess && (
+                                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm flex items-center gap-2 animate-pulse">
+                                    <i className="fa-solid fa-check-circle"></i>
+                                    Terima kasih! Ulasan Anda berhasil ditambahkan.
+                                </div>
+                            )}
+
+                            <form onSubmit={handleSubmit} className="space-y-6">
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">Nama Lengkap</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={formData.name}
+                                        onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-keimist-gold focus:ring-2 focus:ring-keimist-gold/20 outline-none transition-all"
+                                        placeholder="Masukkan nama Anda"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">Rating</label>
+                                    <StarRating 
+                                        rating={formData.rating} 
+                                        setRating={(val) => setFormData({...formData, rating: val})} 
+                                    />
+                                    <p className="text-xs text-gray-500 mt-1">
+                                        {formData.rating > 0 ? `Anda memberikan ${formData.rating} bintang` : 'Klik bintang untuk memberikan rating'}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">Komentar</label>
+                                    <textarea
+                                        required
+                                        rows="4"
+                                        value={formData.comment}
+                                        onChange={(e) => setFormData({...formData, comment: e.target.value})}
+                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-keimist-gold focus:ring-2 focus:ring-keimist-gold/20 outline-none transition-all resize-none"
+                                        placeholder="Bagikan pengalaman Anda menggunakan produk kami..."
+                                    ></textarea>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                    className={`w-full py-4 rounded-xl font-bold text-white transition-all duration-300 flex items-center justify-center gap-2 ${
+                                        isSubmitting 
+                                            ? 'bg-gray-400 cursor-not-allowed' 
+                                            : 'bg-keimist-dark hover:bg-keimist-gold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5'
+                                    }`}
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <i className="fa-solid fa-circle-notch fa-spin"></i>
+                                            Mengirim...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <i className="fa-solid fa-paper-plane"></i>
+                                            Kirim Ulasan
+                                        </>
+                                    )}
+                                </button>
+                            </form>
+                        </div>
+
+                        {/* Reviews List */}
+                        <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+                            <h3 className="text-xl font-serif font-bold text-keimist-dark mb-4 sticky top-0 bg-white py-2 z-10">
+                                Ulasan Terbaru ({reviews.length})
+                            </h3>
+                            {reviews.map((review, index) => (
+                                <ReviewCard key={review.id} review={review} index={index} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('review-root'));
+        root.render(<ReviewSystem />);
+    </script>
+
+    <!-- Original JavaScript -->
+    <script>
+        const products = {
+            'menthol': {
+                title: 'Menthol Fresh',
+                price: 'Rp 45.000',
+                tag: 'Best Seller',
+                image: 'menthol.jpeg',
+                desc: 'Rasakan sensasi dingin yang menyegarkan dengan varian Menthol Fresh. Cocok untuk digunakan setelah beraktivitas berat atau di cuaca panas. Formula ini membantu menyegarkan tubuh dan memberikan aroma mint yang tahan lama.',
+                ingredients: ['Minyak Kelapa Murni', 'Minyak Zaitun', 'Peppermint Essential Oil', 'Menthol Crystal', 'Vitamin E'],
+                link: 'https://wa.me/6281234567890?text=Halo%20Keimist,%20saya%20ingin%20pesan%20Menthol%20Fresh'
+            },
+            'charcoal': {
+                title: 'Charcoal Clean',
+                price: 'Rp 50.000',
+                tag: 'Deep Cleansing',
+                image: 'Charcoal.jpeg',
+                desc: 'Activated Charcoal bekerja seperti magnet untuk menarik kotoran, minyak berlebih, dan racun dari pori-pori kulit. Varian ini sangat cocok untuk kulit berminyak dan berjerawat, memberikan hasil bersih yang mendalam tanpa membuat kulit kering.',
+                ingredients: ['Activated Charcoal', 'Minyak Kelapa', 'Tea Tree Oil', 'Shea Butter', 'Aloe Vera Extract'],
+                link: 'https://wa.me/6281234567890?text=Halo%20Keimist,%20saya%20ingin%20pesan%20Charcoal%20Clean'
+            },
+            'greentea': {
+                title: 'Green Tea Fresh',
+                price: 'Rp 48.000',
+                tag: 'New Arrival',
+                image: 'greentea.jpeg',
+                desc: 'Kaya akan antioksidan dari ekstrak Green Tea, varian ini membantu melawan tanda-tanda penuaan dini dan menenangkan kulit yang iritasi. Diperkaya dengan Vitamin E untuk menjaga kelembapan alami kulit Anda.',
+                ingredients: ['Green Tea Extract', 'Minyak Zaitun', 'Vitamin E', 'Lemongrass Oil', 'Glycerin Nabati'],
+                link: 'https://wa.me/6281234567890?text=Halo%20Keimist,%20saya%20ingin%20pesan%20Green%20Tea%20Fresh'
+            }
+        };
+
+        function openModal(productKey) {
+            const product = products[productKey];
+            if (!product) return;
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-price').innerText = product.price;
+            document.getElementById('modal-tag').innerText = product.tag;
+            document.getElementById('modal-desc').innerText = product.desc;
+            document.getElementById('modal-cta').href = product.link;
+            const ingredientsList = document.getElementById('modal-ingredients');
+            ingredientsList.innerHTML = '';
+            product.ingredients.forEach(ing => {
+                const li = document.createElement('li');
+                li.innerText = ing;
+                ingredientsList.appendChild(li);
+            });
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            backdrop.classList.remove('opacity-0');
+            panel.classList.remove('opacity-0', 'scale-95');
+            panel.classList.add('opacity-100', 'scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('opacity-100', 'scale-100');
+            panel.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'shadow-sm');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass', 'shadow-sm');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+</body>
+</html>
